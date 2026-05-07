@@ -1,0 +1,261 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #030303;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page {
+  height: 100vh;
+  width: 100vw;
+  padding: 20px 26px 20px 20px;
+  display: grid;
+  grid-template-columns: 460px 1fr;
+  gap: 10px;
+}
+
+.intro {
+  align-self: start;
+  padding-top: 30px;
+  padding-left: 8px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #9cffb1;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 4.8vw, 5.2rem);
+  line-height: 0.9;
+  max-width: 450px;
+}
+
+.intro p:last-child {
+  color: #cfcfcf;
+  line-height: 1.6;
+  font-size: 1rem;
+  max-width: 910px;
+  margin-top: 18px;
+}
+
+.map-section {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 40px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+svg {
+  width: 104%;
+  height: 104%;
+  margin-left: -34px;
+  display: block;
+  background: #030303;
+}
+
+.neighborhood {
+  stroke: rgba(0, 0, 0, 0.5);
+  stroke-width: 0.35;
+  cursor: pointer;
+  opacity: 0.94;
+  transition: 0.2s ease;
+}
+
+.neighborhood:hover {
+  opacity: 1;
+  filter: brightness(1.18);
+}
+
+.borough {
+  fill: none;
+  stroke: white;
+  stroke-width: 2.15;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+/* -----------------------------
+   MAP DOTS
+----------------------------- */
+
+.noise-point {
+  stroke: none;
+  opacity: 0.96;
+  cursor: pointer;
+  transition: 0.15s ease;
+  filter: drop-shadow(0 0 7px currentColor);
+}
+
+.noise-point:hover {
+  opacity: 1;
+}
+
+svg .noise-point.traffic {
+  fill: #fff200 !important;
+  color: #fff200 !important;
+}
+
+svg .noise-point.nightlife {
+  fill: #d000ff !important;
+  color: #d000ff !important;
+}
+
+svg .noise-point.construction {
+  fill: #00d9ff !important;
+  color: #00d9ff !important;
+}
+
+/* -----------------------------
+   TOOLTIP
+----------------------------- */
+
+#tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: rgba(5, 5, 5, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: white;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  min-width: 210px;
+  opacity: 0;
+  z-index: 30;
+  backdrop-filter: blur(10px);
+}
+
+/* -----------------------------
+   LEGEND
+----------------------------- */
+
+.legend {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 250px;
+  padding: 15px 16px;
+  border: 1px solid #383838;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(12px);
+  z-index: 20;
+}
+
+.legend h3 {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+}
+
+.legend p {
+  margin: 6px 0;
+  color: #e1e1e1;
+  font-size: 0.79rem;
+}
+
+.legend hr {
+  border: none;
+  border-top: 1px solid #333;
+  margin: 12px 0;
+}
+
+.box,
+.noise-dot {
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.box {
+  width: 24px;
+  height: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* IMPORTANT: legend dots are HTML spans, not SVG circles */
+
+.legend .noise-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+  border: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+.legend .noise-dot.traffic {
+  background: #fff200 !important;
+  background-color: #fff200 !important;
+}
+
+.legend .noise-dot.nightlife {
+  background: #d000ff !important;
+  background-color: #d000ff !important;
+}
+
+.legend .noise-dot.construction {
+  background: #00d9ff !important;
+  background-color: #00d9ff !important;
+}
+
+/* -----------------------------
+   RESPONSIVE
+----------------------------- */
+
+@media (max-width: 950px) {
+  .page {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    padding: 16px;
+    gap: 8px;
+  }
+
+  .intro {
+    padding-top: 0;
+    padding-left: 0;
+  }
+
+  h1 {
+    max-width: 100%;
+    font-size: clamp(2.2rem, 7vw, 4rem);
+  }
+
+  .intro p:last-child {
+    max-width: 100%;
+  }
+
+  .map-section {
+    height: calc(100vh - 220px);
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+    margin-left: 0;
+  }
+
+  .legend {
+    width: 220px;
+  }
+}

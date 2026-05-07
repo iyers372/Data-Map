@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>NYC Wealth vs Noise Map</title>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <main class="page">
+
+    <section class="intro">
+      <p class="eyebrow">WHO DESERVES QUIET?</p>
+
+      <h1>
+        Wealth vs Noise Levels
+        in New York City
+      </h1>
+
+      <p>
+        Income segregation across New York City neighborhoods visualized through
+        varying shades of green. Neon dots represent concentrations of traffic,
+        nightlife, and construction noise throughout the city.
+      </p>
+    </section>
+
+    <section class="map-section">
+
+      <svg id="map" viewBox="0 0 900 850"></svg>
+
+      <!-- IMPORTANT -->
+      <!-- legend now generated ONLY through JS -->
+
+      <div class="legend" id="legend"></div>
+
+      <div id="tooltip"></div>
+
+    </section>
+
+  </main>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
